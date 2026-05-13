@@ -1,19 +1,33 @@
 import { useState } from 'react'
 import './Wordle.css'
 
-const SECRET = 'spend'
+const WORDS = [
+  'spend',
+  'crane',
+  'flame',
+  'brick',
+  'ocean',
+  'music',
+  'happy',
+  'ghost',
+]
+
+function pickSecret() {
+  return WORDS[Math.floor(Math.random() * WORDS.length)]
+}
 
 export default function Wordle() {
+  const [secret] = useState(pickSecret)
   const [guess, setGuess] = useState('')
   const [history, setHistory] = useState([])
 
   const checkGuess = (word) => {
     return word.split('').map((letter, i) => {
-      if (letter === SECRET[i]) {
+      if (letter === secret[i]) {
         return { letter, color: 'green' }
       }
 
-      if (SECRET.split('').filter((l) => l === letter).length > 0) {
+      if (secret.split('').filter((l) => l === letter).length > 0) {
         return { letter, color: 'yellow' }
       }
 
